@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fluorite（フローライト）学習塾 まとめ | 日進市赤池の塾を徹底調査</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600;700&family=Zen+Kaku+Gothic+New:wght@300;400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --ink-light: #2d2d4a;
+    --paper: #f5f3ee;
+    --paper-warm: #ede9e0;
+    --accent: #4a7c8e;
+    --accent-light: #7ab5c8;
+    --accent-pale: #d6eaf0;
+    --gold: #c5993a;
+    --gold-pale: #f5e8c8;
+    --red: #c0392b;
+    --green: #2c7a4b;
+    --border: #c8c0b0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.8;
+    font-size: 15px;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    border-bottom: 2px solid var(--gold);
+  }
+  .site-header .logo { color: var(--gold); font-weight: 700; font-size: 13px; }
+  .site-header .tagline { color: #888; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    background: var(--ink);
+    overflow: hidden;
+    padding: 80px 24px 60px;
+    text-align: center;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse 60% 40% at 20% 60%, rgba(74,124,142,0.25) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 80% 30%, rgba(197,153,58,0.15) 0%, transparent 70%);
+  }
+  .hero-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .hero h1 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 700;
+    color: var(--paper);
+    line-height: 1.3;
+    position: relative;
+    margin-bottom: 8px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent-light);
+  }
+  .hero-sub {
+    font-size: 14px;
+    color: #aaa;
+    margin-top: 16px;
+    position: relative;
+  }
+  .hero-badges {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 28px;
+    position: relative;
+  }
+  .badge {
+    padding: 6px 14px;
+    border: 1px solid;
+    font-size: 12px;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+  .badge-blue { border-color: var(--accent-light); color: var(--accent-light); }
+  .badge-gold { border-color: var(--gold); color: var(--gold); }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+
+  /* ── QUICK INFO ── */
+  .quick-info {
+    background: var(--ink-light);
+    color: var(--paper);
+    padding: 32px 0;
+  }
+  .quick-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1px;
+    background: #333;
+  }
+  .quick-item {
+    background: var(--ink-light);
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .quick-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .quick-value {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 14px;
+    color: var(--paper);
+  }
+
+  /* ── SECTION ── */
+  section { padding: 60px 0; }
+  section + section { border-top: 1px solid var(--border); }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.4;
+    margin-bottom: 24px;
+  }
+
+  /* ── OVERVIEW ── */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 32px;
+  }
+  .overview-cell {
+    background: var(--paper);
+    padding: 20px 24px;
+  }
+  .overview-cell-label {
+    font-size: 11px;
+    color: #888;
+    margin-bottom: 4px;
+    font-family: 'Space Mono', monospace;
+  }
+  .overview-cell-value {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--ink);
+  }
+  @media (max-width: 560px) {
+    .overview-grid { grid-template-columns: 1fr; }
+  }
+
+  .intro-text {
+    font-size: 15px;
+    line-height: 2;
+    color: #444;
+    background: var(--paper-warm);
+    border-left: 3px solid var(--accent);
+    padding: 20px 24px;
+    border-radius: 0 4px 4px 0;
+  }
+
+  /* ── FEATURES ── */
+  .feature-list { display: flex; flex-direction: column; gap: 20px; }
+  .feature-card {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 16px;
+    align-items: start;
+    padding: 24px;
+    background: white;
+    border: 1px solid var(--border);
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .feature-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  }
+  .feature-number {
+    font-family: 'Space Mono', monospace;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent-pale);
+    line-height: 1;
+    padding-top: 2px;
+  }
+  .feature-body h3 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+  .feature-body p { font-size: 14px; color: #555; line-height: 1.9; }
+
+  /* ── COURSES ── */
+  .courses-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 600px) { .courses-grid { grid-template-columns: 1fr; } }
+
+  .course-card {
+    border: 1px solid var(--border);
+    background: white;
+    overflow: hidden;
+  }
+  .course-header {
+    padding: 16px 20px;
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .course-header .course-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .course-header h3 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .course-body { padding: 20px; }
+  .course-target {
+    font-size: 12px;
+    background: var(--accent-pale);
+    color: var(--accent);
+    padding: 4px 10px;
+    display: inline-block;
+    margin-bottom: 12px;
+    font-family: 'Space Mono', monospace;
+  }
+  .course-body p { font-size: 13px; color: #555; line-height: 1.9; }
+  .course-subjects {
+    margin-top: 12px;
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .subject-tag {
+    font-size: 11px;
+    padding: 3px 10px;
+    background: var(--paper-warm);
+    border: 1px solid var(--border);
+    color: #666;
+  }
+
+  /* ── PROS / CONS ── */
+  .pros-cons-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 560px) { .pros-cons-grid { grid-template-columns: 1fr; } }
+
+  .pros-box, .cons-box {
+    padding: 24px;
+    border: 1px solid;
+  }
+  .pros-box {
+    border-color: #b3d9c0;
+    background: #f0f9f4;
+  }
+  .cons-box {
+    border-color: #f0c9c4;
+    background: #fdf4f3;
+  }
+  .pros-box h3 { color: var(--green); margin-bottom: 14px; font-family: 'Noto Serif JP', serif; font-size: 15px; }
+  .cons-box h3 { color: var(--red); margin-bottom: 14px; font-family: 'Noto Serif JP', serif; font-size: 15px; }
+  .pros-cons-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .pros-cons-list li {
+    font-size: 13px;
+    color: #444;
+    line-height: 1.7;
+    padding-left: 20px;
+    position: relative;
+  }
+  .pros-cons-list li::before {
+    position: absolute; left: 0; font-weight: 700;
+  }
+  .pros-box .pros-cons-list li::before { content: '✓'; color: var(--green); }
+  .cons-box .pros-cons-list li::before { content: '△'; color: var(--red); }
+
+  /* ── ACCESS ── */
+  .access-card {
+    background: white;
+    border: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+  }
+  @media (max-width: 600px) { .access-card { grid-template-columns: 1fr; } }
+
+  .access-info { padding: 28px; }
+  .access-row {
+    display: flex;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--paper-warm);
+    font-size: 13px;
+  }
+  .access-row:last-child { border-bottom: none; }
+  .access-row-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: #888;
+    width: 60px;
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+  .access-row-value { color: var(--ink); line-height: 1.6; }
+  .access-row-value a { color: var(--accent); text-decoration: none; }
+  .access-row-value a:hover { text-decoration: underline; }
+  .access-map {
+    background: var(--paper-warm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+    position: relative;
+    overflow: hidden;
+  }
+  .access-map iframe {
+    width: 100%; height: 100%; min-height: 220px;
+    border: 0;
+    position: absolute; inset: 0;
+  }
+  .map-placeholder {
+    text-align: center;
+    color: #aaa;
+    font-size: 13px;
+  }
+
+  /* ── SUMMARY ── */
+  .summary-box {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .summary-box::before {
+    content: '';
+    position: absolute;
+    right: -40px; top: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(74,124,142,0.15);
+  }
+  .summary-box h2 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 20px;
+    color: var(--gold);
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .summary-box p {
+    font-size: 14px;
+    color: #ccc;
+    line-height: 2;
+    position: relative;
+  }
+  .summary-fit {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 24px;
+    position: relative;
+  }
+  @media (max-width: 560px) { .summary-fit { grid-template-columns: 1fr; } }
+  .fit-block { padding: 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); }
+  .fit-block h4 { font-size: 12px; color: var(--accent-light); margin-bottom: 8px; font-family: 'Space Mono', monospace; letter-spacing: 0.1em; }
+  .fit-block p { font-size: 13px; color: #bbb; }
+
+  /* ── DISCLAIMER ── */
+  .disclaimer {
+    background: var(--paper-warm);
+    border-top: 1px solid var(--border);
+    padding: 20px;
+    text-align: center;
+    font-size: 11px;
+    color: #999;
+    line-height: 1.8;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: #666;
+    padding: 24px;
+    text-align: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+  }
+  footer a { color: var(--accent-light); text-decoration: none; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero > * { animation: fadeUp 0.6s ease both; }
+  .hero .hero-eyebrow { animation-delay: 0.1s; }
+  .hero h1 { animation-delay: 0.2s; }
+  .hero .hero-sub { animation-delay: 0.3s; }
+  .hero .hero-badges { animation-delay: 0.4s; }
+
+  /* horizontal rule style */
+  hr.deco {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 32px 0;
+  }
+  .notice-bar {
+    background: var(--gold-pale);
+    border: 1px solid var(--gold);
+    padding: 12px 20px;
+    font-size: 13px;
+    color: #7a5a00;
+    margin-bottom: 28px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    line-height: 1.7;
+  }
+  .notice-bar .icon { font-size: 16px; flex-shrink: 0; }
+
+  .cta-row {
+    margin-top: 28px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .cta-btn {
+    display: inline-block;
+    padding: 12px 28px;
+    background: var(--accent);
+    color: white;
+    font-size: 13px;
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: background 0.2s;
+  }
+  .cta-btn:hover { background: var(--accent-light); }
+  .cta-btn-outline {
+    display: inline-block;
+    padding: 12px 28px;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    font-size: 13px;
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: all 0.2s;
+  }
+  .cta-btn-outline:hover { background: var(--ink); color: white; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="logo">学習塾まとめ.info</div>
+  <div class="tagline">第三者による調査・紹介サイト</div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">日進市赤池 ／ 学習塾レポート</div>
+  <h1>Fluorite<br><em>（フローライト）</em><br>学習塾 完全まとめ</h1>
+  <p class="hero-sub">徹底学習管理型個別指導塾 ／ 株式会社Fluorite教育総合研究所</p>
+  <div class="hero-badges">
+    <span class="badge badge-gold">日進西中学校 完全特化</span>
+    <span class="badge badge-blue">赤池駅 徒歩0分</span>
+    <span class="badge badge-blue">小学部・中学部</span>
+  </div>
+</div>
+
+<!-- QUICK INFO -->
+<div class="quick-info">
+  <div class="container">
+    <div class="quick-grid">
+      <div class="quick-item">
+        <span class="quick-label">塾名</span>
+        <span class="quick-value">徹底学習管理型個別指導塾 Fluorite</span>
+      </div>
+      <div class="quick-item">
+        <span class="quick-label">所在地</span>
+        <span class="quick-value">愛知県日進市赤池1-3001<br>第25オーシャンプラザビル 304号</span>
+      </div>
+      <div class="quick-item">
+        <span class="quick-label">電話番号</span>
+        <span class="quick-value">052-893-6335</span>
+      </div>
+      <div class="quick-item">
+        <span class="quick-label">受付時間</span>
+        <span class="quick-value">火〜金 17:30〜22:00<br>土 9:00〜22:00</span>
+      </div>
+      <div class="quick-item">
+        <span class="quick-label">アクセス</span>
+        <span class="quick-value">赤池（愛知県）駅 出口3 徒歩約0分</span>
+      </div>
+      <div class="quick-item">
+        <span class="quick-label">運営法人</span>
+        <span class="quick-value">株式会社 Fluorite教育総合研究所</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<main>
+
+  <!-- OVERVIEW -->
+  <section>
+    <div class="container">
+      <div class="section-label">Overview</div>
+      <h2 class="section-title">Fluoriteとはどんな塾か</h2>
+
+      <div class="notice-bar">
+        <span class="icon">📋</span>
+        <span>このページは第三者が公開情報をもとに作成した紹介・まとめページです。塾が直接運営するページではありません。最新情報や詳細は<a href="https://www.fluorite-study.site/" target="_blank" style="color:#7a5a00;font-weight:700;">公式サイト</a>またはお電話でご確認ください。</span>
+      </div>
+
+      <p class="intro-text">
+        Fluorite（フローライト）は、日進市赤池に拠点を置く<strong>「徹底学習管理型個別指導塾」</strong>です。最大の特徴は、指導対象を<strong>日進西中学校の生徒に完全特化</strong>している点。従来型の「授業を受けて終わり」ではなく、データを活用した学習管理と可視化によって、生徒一人ひとりの「自走力」を育むことを目的としています。運営は株式会社Fluorite教育総合研究所が行っており、赤池駅から徒歩ゼロ分というアクセスの良さも特徴です。
+      </p>
+
+      <hr class="deco">
+
+      <div class="overview-grid">
+        <div class="overview-cell">
+          <div class="overview-cell-label">塾のタイプ</div>
+          <div class="overview-cell-value">個別指導塾 ＋ 学習管理型</div>
+        </div>
+        <div class="overview-cell">
+          <div class="overview-cell-label">対象校・エリア</div>
+          <div class="overview-cell-value">日進西中学校 専門</div>
+        </div>
+        <div class="overview-cell">
+          <div class="overview-cell-label">対象学年</div>
+          <div class="overview-cell-value">小学1年生〜中学3年生</div>
+        </div>
+        <div class="overview-cell">
+          <div class="overview-cell-label">指導スタイル</div>
+          <div class="overview-cell-value">学習管理 ＋ 個別指導の組み合わせ</div>
+        </div>
+        <div class="overview-cell">
+          <div class="overview-cell-label">コマ設計</div>
+          <div class="overview-cell-value">80分×1コマ（学習管理）＋ 80分×4コマ（個別指導）</div>
+        </div>
+        <div class="overview-cell">
+          <div class="overview-cell-label">公式サイト</div>
+          <div class="overview-cell-value"><a href="https://www.fluorite-study.site/" target="_blank">fluorite-study.site</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section>
+    <div class="container">
+      <div class="section-label">Key Features</div>
+      <h2 class="section-title">Fluoriteの3つの強み</h2>
+
+      <div class="feature-list">
+        <div class="feature-card">
+          <div class="feature-number">01</div>
+          <div class="feature-body">
+            <h3>日進西中学校に完全特化した専門塾</h3>
+            <p>指導対象を日進西中学校の生徒に絞り、同校の定期テスト傾向・進度・行事予定を深く把握しています。複数の学校から生徒が集まる塾に起きがちな「校ごとの進度差」や「テスト範囲のずれ」が発生しないため、すべての指導リソースを日進西中のテスト対策に集中させることができます。</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-number">02</div>
+          <div class="feature-body">
+            <h3>データによる「学習の可視化」と管理</h3>
+            <p>SalesforceやStudyplusなどのシステムを活用し、学習時間と内容を記録・分析。「塾にいた時間」と「実際に集中した時間」のギャップまでデータ化することで、"やったつもり"状態を排除します。学習プロセスを"健康診断"のように定期チェックし、個別の処方箋（学習計画）を策定します。</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-number">03</div>
+          <div class="feature-body">
+            <h3>週1回の面談と保護者へのLINE週報</h3>
+            <p>毎週1回の学習管理面談で「来週何をやるか」をページ単位で具体的に指示。その計画と実行結果（週報）は必ず保護者のLINEへ報告されるため、家庭と塾が密に連携できる仕組みが整っています。「塾で何をしているか分からない」という保護者の不安を解消することを重視しています。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COURSES -->
+  <section>
+    <div class="container">
+      <div class="section-label">Courses</div>
+      <h2 class="section-title">コース・料金の概要</h2>
+
+      <div class="courses-grid">
+        <div class="course-card">
+          <div class="course-header">
+            <div class="course-tag">Elementary</div>
+            <h3>小学部 本科コース</h3>
+          </div>
+          <div class="course-body">
+            <span class="course-target">小学1年生〜6年生（日進西中進学予定）</span>
+            <p>中学進学後の失速を防ぐ「先回り設計」コース。算数・英語を中心に先取り学習と基礎固めを行い、正しい勉強習慣（時間を計って解く・丸つけして解き直す）を「座り方」から指導します。</p>
+            <div class="course-subjects">
+              <span class="subject-tag">算数</span>
+              <span class="subject-tag">国語</span>
+              <span class="subject-tag">英語</span>
+              <span class="subject-tag">理科・社会（要相談）</span>
+            </div>
+          </div>
+        </div>
+        <div class="course-card">
+          <div class="course-header">
+            <div class="course-tag">Junior High</div>
+            <h3>中学部 本科コース</h3>
+          </div>
+          <div class="course-body">
+            <span class="course-target">日進西中学校 1〜3年生</span>
+            <p>日進西中のテスト・行事予定に完全準拠したコース。週1回の学習管理面談で具体的な行動計画を作成し、質問対応はいつでも可能。内申点向上と高校選択肢の拡大を目指します。</p>
+            <div class="course-subjects">
+              <span class="subject-tag">英語</span>
+              <span class="subject-tag">数学</span>
+              <span class="subject-tag">国語</span>
+              <span class="subject-tag">理科</span>
+              <span class="subject-tag">社会</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="notice-bar" style="margin-top:20px;">
+        <span class="icon">💰</span>
+        <span>具体的な月謝・入会金は公式サイトの学費要項PDFまたは電話にてご確認ください。無料体験授業・入塾面談も実施中です。</span>
+      </div>
+
+      <div style="margin-top: 16px; padding: 16px 20px; background: var(--accent-pale); border-left: 3px solid var(--accent); font-size: 13px; color: #2d5a6e; line-height: 1.9;">
+        <strong>【2026年8月からの時間割変更】</strong><br>
+        2026年8月より授業時間帯が変更・拡大される予定です。新たに6限〜9限（16:15〜21:50）の枠が設けられ、通塾しやすいスケジュールになります。人気時間帯から埋まる可能性があるため、早めの問い合わせを推奨します。
+      </div>
+    </div>
+  </section>
+
+  <!-- PROS CONS -->
+  <section>
+    <div class="container">
+      <div class="section-label">Analysis</div>
+      <h2 class="section-title">第三者視点でみる メリット・デメリット</h2>
+
+      <div class="pros-cons-grid">
+        <div class="pros-box">
+          <h3>✓ 向いている点・メリット</h3>
+          <ul class="pros-cons-list">
+            <li>日進西中学校に通う生徒に対し、他の塾より詳細なテスト対策情報を持っている可能性が高い</li>
+            <li>学習データの可視化により「なんとなく勉強した」を防ぎ、効率的な学習習慣が身につきやすい</li>
+            <li>週次の保護者報告があるため、親が子の学習状況を把握しやすい</li>
+            <li>赤池駅から徒歩0分と送迎の負担が少ない</li>
+            <li>小学生から受け入れており、中学進学前から一貫して指導を受けられる</li>
+            <li>無料体験授業・入塾面談があり、入会前に相性を確認できる</li>
+          </ul>
+        </div>
+        <div class="cons-box">
+          <h3>△ 注意点・検討ポイント</h3>
+          <ul class="pros-cons-list">
+            <li>対象が日進西中学校限定のため、他の中学校に通う生徒は利用できない</li>
+            <li>比較的新しい塾のため、長期的な実績・合格者数の公開情報が現時点では少ない</li>
+            <li>火〜金は17:30〜が開始のため、低学年の小学生には通塾時間がやや遅い場合もある</li>
+            <li>日曜・月曜は休館日（2026年5月時点）のため、週の計画に注意が必要</li>
+            <li>学習管理の徹底さゆえに、管理を好まない子どもには合わない可能性がある</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACCESS -->
+  <section>
+    <div class="container">
+      <div class="section-label">Access</div>
+      <h2 class="section-title">アクセス・所在地</h2>
+
+      <div class="access-card">
+        <div class="access-info">
+          <div class="access-row">
+            <div class="access-row-label">住所</div>
+            <div class="access-row-value">愛知県日進市赤池1-3001<br>第25オーシャンプラザビル 304号</div>
+          </div>
+          <div class="access-row">
+            <div class="access-row-label">最寄駅</div>
+            <div class="access-row-value">名古屋市営地下鉄鶴舞線・豊田市営地下鉄<br>赤池（愛知県）駅 出口3 徒歩約0分</div>
+          </div>
+          <div class="access-row">
+            <div class="access-row-label">電話</div>
+            <div class="access-row-value"><a href="tel:052-893-6335">052-893-6335</a></div>
+          </div>
+          <div class="access-row">
+            <div class="access-row-label">受付</div>
+            <div class="access-row-value">火〜金 17:30〜22:00<br>土 9:00〜22:00<br>（日・月休館）</div>
+          </div>
+          <div class="access-row">
+            <div class="access-row-label">Web</div>
+            <div class="access-row-value"><a href="https://www.fluorite-study.site/" target="_blank">fluorite-study.site</a></div>
+          </div>
+          <div class="cta-row">
+            <a href="https://www.fluorite-study.site/" target="_blank" class="cta-btn">公式サイトへ</a>
+            <a href="tel:052-893-6335" class="cta-btn-outline">電話する</a>
+          </div>
+        </div>
+        <div class="access-map">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3261.3!2d137.0284!3d35.1168!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzXCsDA3JzAwLjUiTiAxMzfCsDAyJzEwLjIiRQ!5e0!3m2!1sja!2sjp!4v1"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Fluorite学習塾 地図">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUMMARY -->
+  <section style="padding-top: 0;">
+    <div class="container">
+      <div class="summary-box">
+        <h2>まとめ：こんな方に向いている塾</h2>
+        <p>Fluoriteは「学習内容を詰め込む」より「学習プロセスを管理・改善する」アプローチで、成績向上を目指す塾です。特にデータ管理と週次報告の仕組みは、子どもだけでなく保護者も安心して関わりやすいのが特徴です。</p>
+        <div class="summary-fit">
+          <div class="fit-block">
+            <h4>こんな生徒に向いている</h4>
+            <p>勉強の仕方が分からない／やる気はあるが結果に繋がらない／家で全く勉強しない／日進西中学校の定期テスト対策を強化したい</p>
+          </div>
+          <div class="fit-block">
+            <h4>こんな保護者に向いている</h4>
+            <p>子どもの塾での様子が気になる／学習状況を定期的に把握したい／送迎の負担を減らしたい（駅徒歩0分）</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- DISCLAIMER -->
+<div class="disclaimer">
+  本ページは公開情報（公式サイト・求人情報等）をもとに第三者が作成した紹介・まとめページです。掲載情報の正確性には万全を期していますが、料金・時間割・募集状況等は予告なく変更される場合があります。<br>
+  最新情報は必ず<strong><a href="https://www.fluorite-study.site/" target="_blank" style="color:#666;">公式サイト（fluorite-study.site）</a></strong>または電話（052-893-6335）にてご確認ください。
+</div>
+
+<footer>
+  <p>学習塾まとめ.info ／ 情報更新: 2026年5月 ／ <a href="https://www.fluorite-study.site/" target="_blank">Fluorite公式サイト</a></p>
+</footer>
+
+</body>
+</html>
